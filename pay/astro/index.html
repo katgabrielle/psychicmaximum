@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Pay – Astrology session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#23201C;--paper:#EAE4D6;--rule:#A49C8E}
+*{box-sizing:border-box}
+html{background:#1b1820 url(../bg.webp) center/cover no-repeat fixed;min-height:100%}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--ink);font-family:'Libre Caslon Text',Georgia,serif;font-size:14px;line-height:1.5;padding:16px}
+.sheet{background:var(--paper);width:min(460px,100%);padding:28px 32px 32px;box-shadow:0 1px 2px rgba(0,0,0,.25),3px 6px 14px rgba(0,0,0,.25)}
+.top{border-bottom:1px solid var(--ink);padding-bottom:10px;font-size:14px;font-weight:400;letter-spacing:.02em}
+h1{font-size:13px;letter-spacing:.04em;margin:24px 0 2px;text-transform:uppercase}
+.sub{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 18px}
+.amt{font-size:30px;margin:0 0 20px}
+.cur{display:flex;gap:6px;margin:0 0 20px;font-size:11px;letter-spacing:.12em}
+.cur button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:1px solid var(--rule);padding:6px 12px;cursor:pointer}
+.cur button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+a.pay{display:block;text-align:center;background:var(--ink);color:var(--paper);text-decoration:none;padding:13px;font-size:12px;letter-spacing:.14em}
+a.pay.two{margin-top:10px}
+.note{font-size:11px;letter-spacing:.04em;margin-top:18px;color:#4a443c}
+.note a{color:inherit}
+</style></head><body>
+<main class="sheet">
+<div class="top">To confirm your session, pay below.</div>
+<h1>Astrology Session</h1><p class="sub" id="sub">Choose the length you booked</p>
+<a class="pay" id="b60" href="https://book.stripe.com/eVq28q54w46I061499aAw19">60 MIN · US$110</a>
+<a class="pay two" id="b90" href="https://book.stripe.com/4gM7sKgNe6eQ4mhfRRaAw1g">90 MIN · US$155</a>
+<p class="note">Thanks for booking, you'll receive confirmation in email. Questions? <a href="mailto:kat@phase333.net">kat@phase333.net</a></p>
+</main>
+<script>
+(function(){
+  // Cal.com forwards startTime and endTime (ISO, UTC) to the redirect URL; the difference is the booked length.
+  var q=new URLSearchParams(location.search),s=Date.parse(q.get('startTime')),e=Date.parse(q.get('endTime'));
+  var m=(isFinite(s)&&isFinite(e))?Math.round((e-s)/60000):0;
+  var b60=document.getElementById('b60'),b90=document.getElementById('b90'),sub=document.getElementById('sub');
+  if(m===60){b90.style.display='none';sub.textContent='60 min';}
+  else if(m===90){b60.style.display='none';sub.textContent='90 min';b90.classList.remove('two');}
+  // Stripe cannot load inside the booking pop-up, so break out to the full page when framed.
+  if(window.top!==window.self){b60.target='_top';b90.target='_top';}
+})();
+</script>
+</body></html>

@@ -24,16 +24,23 @@ a.pay.two{margin-top:10px}
 <main class="sheet">
 <div class="top">To confirm your session, pay below.</div>
 <h1>Astrology Session</h1><p class="sub" id="sub">Choose the length you booked</p>
-<a class="pay" id="b60" href="https://book.stripe.com/eVq28q54w46I061499aAw19">60 MIN · US$110</a>
-<a class="pay two" id="b90" href="https://book.stripe.com/4gM7sKgNe6eQ4mhfRRaAw1g">90 MIN · US$155</a>
+<a class="pay" id="b60" href="#">60 MIN</a>
+<a class="pay two" id="b90" href="#">90 MIN</a>
 <p class="note">Thanks for booking, you'll receive confirmation in email. Questions? <a href="mailto:kat@phase333.net">kat@phase333.net</a></p>
 </main>
 <script>
 (function(){
+  var EZ=/^Europe\/(Athens|Amsterdam|Andorra|Berlin|Bratislava|Brussels|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Monaco|Nicosia|Paris|Riga|Rome|San_Marino|Tallinn|Vaduz|Vatican|Vienna|Vilnius|Zagreb)$|^Atlantic\/(Azores|Madeira)$/;
+  function cur(){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    return /^Australia\//.test(z)?'AUD':EZ.test(z)?'EUR':'USD';}
+  var L={USD:{s:'US$',a:110,b:155,u60:'https://book.stripe.com/eVq28q54w46I061499aAw19',u90:'https://book.stripe.com/4gM7sKgNe6eQ4mhfRRaAw1g'},
+    AUD:{s:'A$',a:160,b:235,u60:'https://book.stripe.com/7sYdR89kM9r2bOJ9ttaAw1t',u90:'https://book.stripe.com/7sY6oG0OgfPqcSN211aAw1l'},
+    EUR:{s:'€',a:99,b:140,u60:'https://book.stripe.com/3cI14m2Wo6eQbOJ499aAw1u',u90:'https://book.stripe.com/7sY28q40s46I2e9eNNaAw1m'}}[cur()];
   // Cal.com forwards startTime and endTime (ISO, UTC) to the redirect URL; the difference is the booked length.
   var q=new URLSearchParams(location.search),s=Date.parse(q.get('startTime')),e=Date.parse(q.get('endTime'));
   var m=(isFinite(s)&&isFinite(e))?Math.round((e-s)/60000):0;
   var b60=document.getElementById('b60'),b90=document.getElementById('b90'),sub=document.getElementById('sub');
+  b60.textContent='60 MIN · '+L.s+L.a;b60.href=L.u60;b90.textContent='90 MIN · '+L.s+L.b;b90.href=L.u90;
   if(m===60){b90.style.display='none';sub.textContent='60 min';}
   else if(m===90){b60.style.display='none';sub.textContent='90 min';b90.classList.remove('two');}
   // Stripe cannot load inside the booking pop-up, so break out to the full page when framed.

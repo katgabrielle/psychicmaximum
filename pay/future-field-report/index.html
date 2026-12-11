@@ -30,11 +30,14 @@ a.pay.two{margin-top:10px}
 </main>
 <script>
 (function(){
-  var D={USD:{sym:'US$',amt:135,url:'https://book.stripe.com/9B66oG7cEcDe9GB9ttaAw1e'}};
+  var EZ=/^Europe\/(Athens|Amsterdam|Andorra|Berlin|Bratislava|Brussels|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Monaco|Nicosia|Paris|Riga|Rome|San_Marino|Tallinn|Vaduz|Vatican|Vienna|Vilnius|Zagreb)$|^Atlantic\/(Azores|Madeira)$/;
+  function cur(){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    return /^Australia\//.test(z)?'AUD':EZ.test(z)?'EUR':'USD';}
+  var D={USD:{sym:'US$',amt:135,url:'https://book.stripe.com/9B66oG7cEcDe9GB9ttaAw1e'},AUD:{sym:'A$',amt:195,url:'https://book.stripe.com/00w4gy8gIeLm1a5fRRaAw1n'},EUR:{sym:'€',amt:120,url:'https://book.stripe.com/14A4gy7cE7iUaKF7llaAw1k'}};
   function set(c){
     document.getElementById('amt').textContent=D[c].sym+D[c].amt;
     document.getElementById('pay').href=D[c].url;
   }
-  set('USD');
+  set(cur());
 })();
 </script></body></html>
